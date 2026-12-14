@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.4.1](https://github.com/0x04A1A430/remnawave-bot/compare/v5.4.0...v5.4.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **admin:** repair blocked-users menu and skip blacklist fetch when disabled ([08e3c31](https://github.com/0x04A1A430/remnawave-bot/commit/08e3c3130f0158c57a8393fdbece8f97f76bc330))
+* **runtime:** downgrade transient DB outages to warnings ([0fd31e7](https://github.com/0x04A1A430/remnawave-bot/commit/0fd31e719ff23d03068a26d39f3df549a5045a46))
+* **ui:** make back and home buttons red again ([23f51fc](https://github.com/0x04A1A430/remnawave-bot/commit/23f51fc0422dfc5dd85a8086056ac78a02fbf92d))
+* **ui:** make back and home navigation blue ([1672d19](https://github.com/0x04A1A430/remnawave-bot/commit/1672d1945e32506c94f46f1509315b4775405a2c))
+* **ui:** reduce admin coloring, drop pagination/back icons, style tickets and support ([5979b34](https://github.com/0x04A1A430/remnawave-bot/commit/5979b3487b0dd18acc4914edd2af0c7fac191680))
+* **ui:** restore semantic button colors and compact extra blank lines ([f899a02](https://github.com/0x04A1A430/remnawave-bot/commit/f899a02b1125f144b1cd254359474ae276e06d23))
+* **users:** color subscribed users green and banned users red ([49b186b](https://github.com/0x04A1A430/remnawave-bot/commit/49b186bcd8e1bf38281134d4bf044022878c7a63))
+
 ## [5.4.0](https://github.com/0x04A1A430/remnawave-bot/compare/v5.3.0...v5.4.0) (2026-12-08)
 
 
