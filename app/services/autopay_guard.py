@@ -42,9 +42,7 @@ async def lock_autopay_target(
         # балансом разрешаем продлить и без него, если глобальная настройка включена.
         autopay_ok = subscription.autopay_enabled is True
         if allow_without_autopay and settings.AUTO_RENEW_EXPIRED_FROM_BALANCE:
-            autopay_ok = autopay_ok or (
-                subscription.status == 'expired' and now >= subscription.end_date
-            )
+            autopay_ok = autopay_ok or (subscription.status == 'expired' and now >= subscription.end_date)
         allowed = (
             user.status == 'active'
             and autopay_ok
@@ -63,9 +61,7 @@ async def lock_autopay_target(
             )
         else:
             expired_window = timedelta(
-                hours=max(1, int(settings.AUTO_RENEW_EXPIRED_WINDOW_HOURS))
-                if allow_without_autopay
-                else 2
+                hours=max(1, int(settings.AUTO_RENEW_EXPIRED_WINDOW_HOURS)) if allow_without_autopay else 2
             )
             allowed = (
                 allowed

@@ -1562,9 +1562,7 @@ async def get_inactive_users(
     conditions = [
         User.last_activity < threshold_date,
         User.status.in_(
-            [UserStatus.ACTIVE.value, UserStatus.DELETED.value]
-            if include_deleted
-            else [UserStatus.ACTIVE.value]
+            [UserStatus.ACTIVE.value, UserStatus.DELETED.value] if include_deleted else [UserStatus.ACTIVE.value]
         ),
         User.id.not_in(users_with_recent_subs),
     ]

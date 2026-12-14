@@ -47,9 +47,7 @@ def test_expired_sub_moves_actions_to_settings(monkeypatch):
     _patch_tariffs_mode(monkeypatch)
     sub = _fake_sub('expired', 'expired')
 
-    card = _callbacks(
-        kb.get_subscription_keyboard('ru', has_subscription=True, is_trial=False, subscription=sub)
-    )
+    card = _callbacks(kb.get_subscription_keyboard('ru', has_subscription=True, is_trial=False, subscription=sub))
     assert 'subscription_settings' in card
     assert 'menu_buy' not in card
     assert 'tariff_switch' not in card

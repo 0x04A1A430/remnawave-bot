@@ -220,9 +220,7 @@ async def _notify_user(bot: Any, event: GraceEvent, subscription: Subscription, 
         context=email_context,
         bot=bot,
         telegram_message=message,
-        telegram_markup=InlineKeyboardMarkup(
-            inline_keyboard=[[renew], [open_subscription], [close]]
-        ),
+        telegram_markup=InlineKeyboardMarkup(inline_keyboard=[[renew], [open_subscription], [close]]),
     )
 
 
