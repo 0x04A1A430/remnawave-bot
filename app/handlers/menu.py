@@ -1266,9 +1266,7 @@ def _get_subscription_status(user: User, texts, is_daily_tariff: bool = False) -
     if getattr(subscription, 'grace_session_open', False) is True:
         grace_until = getattr(subscription, 'grace_overlay_expire_at', None) or end_date
         grace_until_text = format_local_datetime(grace_until, '%d.%m.%Y') if grace_until else end_date_text
-        return texts.t('SUB_STATUS_GRACE', 'Временный доступ\n{end_date}').format(
-            end_date=grace_until_text or '—'
-        )
+        return texts.t('SUB_STATUS_GRACE', 'Временный доступ\n{end_date}').format(end_date=grace_until_text or '—')
 
     if actual_status == 'expired':
         return texts.t(

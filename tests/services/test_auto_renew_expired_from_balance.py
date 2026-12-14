@@ -106,9 +106,7 @@ async def _run_autopay(db, monkeypatch, *, balance_kopeks: int, autopay_enabled:
 @pytest.mark.asyncio
 async def test_expired_subscription_renews_from_balance_without_autopay(monkeypatch):
     async with memory_session(monkeypatch, TABLES) as db:
-        before, subscription, user = await _run_autopay(
-            db, monkeypatch, balance_kopeks=100000, autopay_enabled=False
-        )
+        before, subscription, user = await _run_autopay(db, monkeypatch, balance_kopeks=100000, autopay_enabled=False)
 
     assert subscription.end_date > before
     assert subscription.status == SubscriptionStatus.ACTIVE.value
@@ -118,9 +116,7 @@ async def test_expired_subscription_renews_from_balance_without_autopay(monkeypa
 @pytest.mark.asyncio
 async def test_expired_subscription_stays_untouched_when_balance_is_short(monkeypatch):
     async with memory_session(monkeypatch, TABLES) as db:
-        before, subscription, user = await _run_autopay(
-            db, monkeypatch, balance_kopeks=10000, autopay_enabled=False
-        )
+        before, subscription, user = await _run_autopay(db, monkeypatch, balance_kopeks=10000, autopay_enabled=False)
 
     assert subscription.end_date == before
     assert subscription.status == SubscriptionStatus.EXPIRED.value

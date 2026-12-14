@@ -1565,11 +1565,7 @@ class MonitoringService:
             # При AUTO_RENEW_EXPIRED_FROM_BALANCE=true истёкшие подписки
             # продлеваются автоматически с баланса, даже без включённого autopay.
             auto_renew_expired = bool(settings.AUTO_RENEW_EXPIRED_FROM_BALANCE)
-            expired_window_hours = (
-                max(1, int(settings.AUTO_RENEW_EXPIRED_WINDOW_HOURS))
-                if auto_renew_expired
-                else 2
-            )
+            expired_window_hours = max(1, int(settings.AUTO_RENEW_EXPIRED_WINDOW_HOURS)) if auto_renew_expired else 2
             recently_expired_threshold = current_time - timedelta(hours=expired_window_hours)
             status_condition = or_(
                 Subscription.status == SubscriptionStatus.ACTIVE.value,
