@@ -1,6 +1,6 @@
 [project]
 name = 'remnawave-xilarobot-telegram-bot'
-version = "5.4.0"
+version = "5.4.1"
 description = 'Telegram bot for RemnaWave VPN service'
 readme = 'README.md'
 license = { text = 'MIT' }
